@@ -25,15 +25,6 @@
     --color-status-green-bg: #88F48D;
     --color-status-green-text: #305632;
 
-body {
-  /* KOREKSI JALUR GAMBAR (asumsi Anda menempatkan background Admin di assets) */
-  background: url("../../assets/bg-admin.png") no-repeat center center/cover;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
     /* File Icons */
     --color-file-red: #D40004;
     --color-file-blue: #344AAB; 
@@ -47,6 +38,15 @@ body {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
+}
+
+body {
+    /* KOREKSI JALUR GAMBAR (asumsi Anda menempatkan background Admin di assets) */
+    background: url("../../assets/Dashboard Admin (20).png") no-repeat center center/cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .main-wrapper {
@@ -354,10 +354,47 @@ body {
 .col-name { width: 30%; padding-left: 20px; }
 .col-anggota { width: 15%; }
 .col-status { width: 15%; text-align: center; }
-.col-date { width: 20%; }
-.col-aksi { width: 15%; text-align: center; }
 
-/* File Icon */
+/* 🚀 KODE BARU UNTUK JARAk JAUH ANTARA TANGGAL DAN AKSI 🚀 */
+.col-date { 
+    /* Mengurangi lebar kolom Tanggal */
+    width: 15%; 
+    /* Tambahkan padding kanan untuk mendorong isinya menjauh dari kolom Aksi */
+    padding-right: 40px; /* Nilai ini yang membuat jarak jauh */
+}
+
+.col-aksi { 
+    /* Menambah lebar kolom Aksi untuk 'ruang bernapas' */
+    width: 15%; 
+    /* Tambahkan padding kiri untuk menjaga jarak dari kolom Tanggal */
+    padding-left: 20px; 
+}
+/* ------------------------------------------------------------- *//* ------------------------------------------------------------- */
+.activity-table td.col-aksi {
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    /* Pastikan padding-top/bottom 15px, tapi padding kiri/kanan lebih besar */
+    padding: 15px 25px; /* Sesuaikan nilai 25px ini untuk mengatur jarak kanan tabel */
+    padding-left: 60px; /* Nilai ini mendorong ikon dari sisi kiri (kolom Tanggal) */
+}
+/* Action Buttons */
+/* --- Action Buttons (Satu-satunya dan Final) --- */
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #7A7A7A;
+    /* Meningkatkan jarak horizontal antar ikon */
+    margin: 0 10px; 
+    transition: color 0.2s;
+    flex-shrink: 0;
+}
+
+.action-btn:hover {
+    color: var(--color-primary-orange);
+}/* File Icon */
 .file-icon {
     font-size: 18px;
     margin-right: 5px;
@@ -386,8 +423,10 @@ body {
     cursor: pointer;
     font-size: 18px;
     color: #7A7A7A;
-    margin: 0 5px;
+    /* PERBAIKAN: Kurangi margin untuk mendekatkan ikon */
+    margin: 0 3px; 
     transition: color 0.2s;
+    flex-shrink: 0;
 }
 .action-btn:hover {
     color: var(--color-primary-orange);
