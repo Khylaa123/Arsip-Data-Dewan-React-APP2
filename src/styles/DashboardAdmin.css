@@ -40,40 +40,103 @@
     font-family: 'Poppins', sans-serif;
 }
 
-body {
-    /* KOREKSI JALUR GAMBAR (asumsi Anda menempatkan background Admin di assets) */
-    background: url("../../assets/Dashboard Admin (20).png") no-repeat center center/cover;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.body-wrapper {
+  background: url("../assets/DashboardAdmin20.png") no-repeat center center/cover;
+  background-size: cover;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
 }
 
+html, body {
+    height: 100%;
+    overflow-y: auto; /* biarkan halaman bisa discroll */
+}
+
+
+/* Pastikan wrapper tidak mengganggu sticky */
 .main-wrapper {
     display: flex;
     width: 100%;
-    max-width: 1440px;
-    min-height: 980px;
     background: transparent;
+    align-items: flex-start;
+
+    /* ubah dari 100vh jadi auto */
+    min-height: 100vh;
+    height: auto;
+    overflow-y: visible;
 }
 
 /* ------------------- */
 /* Sidebar Kiri (Admin) */
 /* ------------------- */
+/* === Sidebar (update posisi & tinggi penuh) === */
 .sidebar {
-    width: 272px; 
+    width: 272px;
     padding: 30px 20px;
-    background: white;
+    background: #fff;
     border-radius: 20px;
-    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.1);
     border: 5px solid var(--color-soft-orange);
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.1);
     flex-shrink: 0;
-    /* --- PERBAIKAN UTAMA: Hapus atau ubah margin-left negatif agar sidebar rata kiri --- */
-    margin-left: 0; 
-    /* margin-left: -74px; */ /* Kode lama yang menyebabkan masalah */
-    /* -------------------------------------------------------------------------------- */
+    margin-left: 0;
+
+    /* Nempel penuh ke kiri */
+    margin-left: 0;
+    border-left: none;
+
+    /* Sudut kanan melengkung saja */
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 40px;
+    border-bottom-right-radius: 40px;
+
+    border: 5px solid var(--color-soft-orange);
+
+    /* Bayangan lembut di kanan bawah */
+    box-shadow: 8px 8px 20px rgba(237, 148, 85, 0.25);
+
+    /* 🟧 Sidebar ikut scroll (tidak sticky) */
     position: relative;
-    z-index: 10;
+    height: 100%;       /* ikut tinggi konten */
+    min-height: calc(100vh + 400px); /* 200px = tambahan panjang bawah */
+    overflow-y: visible; /* scroll bareng konten utama */
+
+    /* Posisi alami */
+    position: relative;
+    flex-shrink: 0;
+
+    /* Biar rapi di dalam */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sidebar {
+        width: 100%;
+        margin-left: 0;
+        border-radius: 20px 20px 0 0;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--color-soft-orange);
+    }
+    .sidebar .header-logo, 
+    .sidebar .menu {
+        padding-left: 0;
+        justify-content: center;
+    }
+
+/* Scrollbar halus dan r api */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: var(--color-soft-orange);
+    border-radius: 4px;
+}
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
 }
 
 .header-logo {
@@ -94,7 +157,7 @@ body {
     width: 100%;
     /* --- PERBAIKAN: Hapus padding yang mengimbangi margin-left lama --- */
     padding-left: 0; 
-    /* padding-left: 74px; */ /* Kode lama yang menyebabkan masalah */
+    /* padding-left: 74px; / / Kode lama yang menyebabkan masalah */
     /* ----------------------------------------------------------------- */
 }
 
@@ -159,80 +222,99 @@ body {
     color: var(--color-secondary-orange);
 }
 
-/* --- Summary Cards Grid --- */
+/* === Summary Cards Section (versi rapi seperti contoh gambar) === */
 .summary-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 308px); /* Lebar spesifik sesuai desain */
-    gap: 30px;
-    padding-top: 176px;
-    margin-bottom: 40px;
+    display: flex;
+    justify-content: flex-start; /* mulai dari kiri */    align-items: center;
+    margin-left: 0;
+    gap: 30px; /* samain jarak antar card */
+    padding-top: 150px;
+    padding-left: 0;
+    flex-wrap: wrap;
+    margin-bottom: 40px; /* 🧡 Tambahkan ini! beri jarak dengan Menu Cepat */
 }
 
 .summary-card {
-    background: white;
-    border-radius: 9px;
-    box-shadow: 0px 4px 8.5px -4px rgba(0, 0, 0, 0.25);
-    padding: 10px 20px;
-    display: flex;
-    align-items: center;
-    height: 78px;
     position: relative;
-    overflow: hidden;
-}
-
-.card-icon-container {
-    width: 67.83px;
-    height: 67.83px;
-    background: white;
+    background: #fff;
     border-radius: 12px;
-    border: 3px solid;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    padding: 20px 25px;
+    width: 308px; /* samain lebar dengan card menu cepat */    height: 100px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: flex-start; /* awal baris sama kayak menu cepat */   
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Ikon di dalam kotak warna */
+.card-icon-container {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
-    position: absolute;
-    left: 8px; /* Posisikan di kiri card */
+    margin-right: 15px;
 }
 
-.card-orange .card-icon-container { border-color: var(--color-card-orange); }
-.card-red .card-icon-container { border-color: var(--color-card-red); }
-.card-yellow .card-icon-container { border-color: var(--color-card-yellow); }
+/* Warna border sesuai jenis card */
+.card-orange .card-icon-container {
+    background-color: #FFF4E2;
+    border: 3px solid var(--color-card-orange);
+    color: var(--color-card-orange);
+}
 
+.card-red .card-icon-container {
+    background-color: #FFEAEA;
+    border: 3px solid var(--color-card-red);
+    color: var(--color-card-red);
+}
+
+.card-yellow .card-icon-container {
+    background-color: #FFF9E5;
+    border: 3px solid var(--color-card-yellow);
+    color: var(--color-card-yellow);
+}
+
+/* Ikon di dalam kotak */
 .card-icon {
-    font-size: 30px;
-    color: var(--color-text-dark);
+    font-size: 28px;
 }
 
+/* Teks di sebelah kanan ikon */
 .card-text {
-    margin-left: 85px; /* Sesuaikan jarak dari ikon */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .card-title-text {
     font-size: 15px;
     font-weight: 500;
     color: var(--color-text-grey);
-    line-height: 1.2;
+    margin-bottom: 3px;
 }
 
 .card-value {
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 700;
     color: var(--color-text-dark);
 }
 
-.detail-line {
-    position: absolute;
-    top: 8px;
-    left: 0;
-    width: 3px;
-    height: 62px;
-    transform: rotate(90deg);
-    transform-origin: top left;
-    z-index: 10;
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  margin-top: 30px; /* 🔥 kasih jarak atas dari "Menu Cepat" */
+  padding: 10px;
 }
-.line-orange { background: var(--color-card-orange); }
-.line-red { background: var(--color-card-red); }
-.line-yellow { background: var(--color-card-yellow); }
 
 /* --- Menu Cepat Section --- */
 .section-title {
@@ -369,7 +451,7 @@ body {
     /* Tambahkan padding kiri untuk menjaga jarak dari kolom Tanggal */
     padding-left: 20px; 
 }
-/* ------------------------------------------------------------- *//* ------------------------------------------------------------- */
+/* ------------------------------------------------------------- // ------------------------------------------------------------- */
 .activity-table td.col-aksi {
     display: flex; 
     justify-content: center;
@@ -465,10 +547,15 @@ body {
 }
 
 @media (max-width: 768px) {
-    .main-wrapper {
-        flex-direction: column;
-    }
-    .sidebar {
+.main-wrapper {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    align-items: flex-start;
+    background: linear-gradient(to bottom right, #fff7f0, #ffe4c4);
+}
+
+.sidebar {
         width: 100%;
         margin-left: 0;
         border-radius: 20px 20px 0 0;
@@ -481,3 +568,4 @@ body {
         justify-content: center;
     }
 }
+
